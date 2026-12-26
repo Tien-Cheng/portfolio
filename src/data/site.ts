@@ -54,6 +54,13 @@ export interface Project {
 
 export const projects: readonly Project[] = [
   {
+    name: "Kandong",
+    year: "2026",
+    href: "https://kandong.tiencheng.dev/",
+    blurb:
+      "A Mac app for reading Chinese: highlight text anywhere for pinyin, word meanings and a translation. Runs on-device by default, with an eval suite for comparing models.",
+  },
+  {
     name: "OwlShield",
     year: "2024",
     href: "/projects/owlshield",
