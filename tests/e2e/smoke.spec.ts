@@ -1,12 +1,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
+import { hasResources } from "../../src/data/resources";
 
 const pages = [
   { path: "/", name: "Oh Tien Cheng" },
   { path: "/cv", name: "CV" },
   { path: "/projects/owlshield", name: "OwlShield" },
-] as const;
+  ...(hasResources ? [{ path: "/resources", name: "Resources" }] : []),
+];
 
 const pdfPath = "/Tien_Cheng_Oh_CV.pdf";
 
@@ -82,6 +84,7 @@ test.describe("routing", () => {
     { from: "/blog/anything", to: "/", status: 301 },
     { from: "/rss.xml", to: "/", status: 301 },
     { from: "/resume", to: "/cv", status: 301 },
+    ...(hasResources ? ([{ from: "/cheatsheets", to: "/resources", status: 301 }] as const) : []),
     { from: "/cv.pdf", to: pdfPath, status: 302 },
   ] as const;
 
@@ -118,7 +121,7 @@ test("no page shows an em dash", async ({ page }) => {
 });
 
 test.describe("navigation", () => {
-  for (const path of ["/", "/cv"]) {
+  for (const path of ["/", "/cv", ...(hasResources ? ["/resources"] : [])]) {
     test(`marks the ${path} link as the current page`, async ({ page }) => {
       await page.goto(path);
       const current = page

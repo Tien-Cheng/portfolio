@@ -27,3 +27,7 @@ LINKEDIN.txt
 
 # agent worktrees
 .claude/worktrees/
+
+# Stage only individually approved final PDFs with git add -f.
+/cheatsheet-pdfs/
+/resource-pdfs/

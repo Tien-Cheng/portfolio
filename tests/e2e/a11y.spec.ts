@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { hasResources } from "../../src/data/resources";
 
-const paths = ["/", "/cv", "/projects/owlshield"];
+const paths = ["/", "/cv", "/projects/owlshield", ...(hasResources ? ["/resources"] : [])];
 const themes = ["light", "dark"] as const;
 const widths = [375, 1280];
 

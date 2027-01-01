@@ -13,10 +13,11 @@ Scripts are in `package.json`. Before pushing, run CI's chain in its order: `pnp
 
 ## Content ownership
 
-Pages read two sources; route each edit to the right one.
+Pages read these sources; route each edit to the right one.
 
 - **Resume snapshot**: `src/data/resume/resume.json`, `meta.json`, `public/Tien_Cheng_Oh_CV.pdf`. The sync workflow in the private `Tien-Cheng/resume` repo overwrites these on every resume change (RenderCV YAML → JSON, phone stripped, YAML comments dropped) with a `chore(resume): sync from resume@<sha>` commit to `main`. Jobs, dates, bullets, skills and the "Awards & Open Source" bullets change in the resume repo. Published variant: `mle_internship`.
 - **Site-owned**: `src/data/site.ts` holds intro, projects, leadership, extra awards, `awardYears` (year lookup by substring for the resume's award bullets), and `workSummaries`, which join to resume experience by exact company name (a missing one renders without a summary and warns).
+- **Resources**: `src/data/cheatsheets.ts` lists each published PDF by course and assessment; `src/data/resources.ts` lists other groups of links and PDF files (`resource-pdfs/<slug>.pdf` at `/resources/<slug>.pdf`). `/resources` and its nav link exist only when something is listed. Add a PDF only when Tien Cheng has approved that file, following `README.md`. Slugs are public URLs, so keep them stable.
 
 The contract between the repos is `src/lib/resume-schema.ts` (Zod 4 via `astro/zod`). `src/lib/resume.ts` parses the snapshot at import, so bad data fails the build. The resume repo validates against the generated `schema.json` before pushing, so a schema change is: edit the Zod source → `pnpm gen:schema` → commit both. Keep it loose enough for every resume variant (dates may be strings or bare numeric years; extra sections allowed). Rationale: `docs/adr/0001-resume-sync-push-json.md`.
 

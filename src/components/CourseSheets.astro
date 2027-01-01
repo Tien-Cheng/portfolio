@@ -1,0 +1,38 @@
+---
+// One course's cheatsheets: a ruled row per assessment, with a link per PDF.
+import { type Course, courseAnchor } from "../lib/cheatsheets";
+import Row from "./Row.astro";
+import TiedText from "./TiedText.astro";
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+const id = courseAnchor(course);
+---
+
+<section aria-labelledby={id} class="flex flex-col">
+  <h3 {id} class="scroll-mt-8 pb-2.5 font-normal text-pretty text-muted">
+    <span class="font-semibold text-ink">{course.code}</span>{" "}{course.title}
+  </h3>
+  {course.assessments.map(({ name, sheets }) => (
+  <Row aside={name}>
+    <ul class="flex flex-col gap-1.5">
+      {sheets.map(({ slug, title }) => (
+        <li class="text-pretty">
+          {/* The hidden suffix tells apart same-named sheets in a screen reader's list of links. */}
+          <a href={`/cheatsheets/${slug}.pdf`} type="application/pdf">
+            <TiedText text={title}>
+              <span class="text-base text-muted">(PDF)</span>
+            </TiedText>
+            <span class="sr-only">
+              for {course.code} {name}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Row>
+))}
+</section>
