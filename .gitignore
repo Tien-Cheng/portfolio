@@ -30,3 +30,4 @@ LINKEDIN.txt
 
 # Stage only individually approved final PDFs with git add -f.
 /cheatsheet-pdfs/
+/resource-pdfs/

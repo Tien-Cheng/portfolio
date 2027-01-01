@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { hasResources, resourceGroups } from "../../src/data/resources";
+import { listFiles } from "../../src/lib/resources";
 
 const navLabels = ["Index", ...(hasResources ? ["Resources"] : []), "CV"];
 
@@ -44,11 +45,11 @@ for (const width of [320, 375, 1280]) {
   });
 }
 
-for (const { label, links } of resourceGroups) {
-  test(`${label} lists its links, and site paths resolve`, async ({ page, request }) => {
+for (const { label, links = [], files = [] } of resourceGroups) {
+  test(`${label} lists its links and files, and site paths resolve`, async ({ page, request }) => {
     await page.goto("/resources");
     const region = page.getByRole("region", { name: label, exact: true });
-    await expect(region.getByRole("link")).toHaveCount(links.length);
+    await expect(region.getByRole("link")).toHaveCount(links.length + files.length);
     for (const { title, href } of links) {
       await expect(region.getByRole("link", { name: title, exact: true })).toHaveAttribute(
         "href",
@@ -56,8 +57,24 @@ for (const { label, links } of resourceGroups) {
       );
       if (href.startsWith("/")) expect((await request.get(href)).status(), href).toBe(200);
     }
+    for (const { slug, title } of files) {
+      const href = `/resources/${slug}.pdf`;
+      const link = region.getByRole("link", { name: `${title} (PDF)`, exact: true });
+      await expect(link).toHaveAttribute("href", href);
+      const response = await request.get(href);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("application/pdf");
+      expect((await response.body()).equals(readFileSync(`resource-pdfs/${slug}.pdf`))).toBe(true);
+    }
   });
 }
+
+test("lists every resource file in page order", () => {
+  expect(listFiles(resourceGroups).map(({ slug }) => slug)).toEqual([
+    "cs2100-mips-pipeline-guide",
+    "cs2100-templates",
+  ]);
+});
 
 test("the old cheatsheets address exists only alongside Resources", async ({ request }) => {
   const response = await request.get("/cheatsheets", { maxRedirects: 0 });

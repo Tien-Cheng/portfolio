@@ -38,8 +38,20 @@ export function getStaticPaths() {
   </Section>
 )}
 
-  {resourceGroups.map(({ label, links }) => (
+  {resourceGroups.map(({ label, links = [], files = [] }) => (
   <Section {label}>
+    {files.map(({ slug, title, blurb }) => (
+      <Row aside="PDF">
+        <p>
+          <a href={`/resources/${slug}.pdf`} type="application/pdf" class="font-semibold">
+            <TiedText text={title}>
+              <span class="text-base text-muted">(PDF)</span>
+            </TiedText>
+          </a>
+        </p>
+        {blurb && <p class="text-base text-pretty text-muted">{blurb}</p>}
+      </Row>
+    ))}
     {links.map(({ aside, title, href, blurb }) => (
       <Row {aside}>
         <p>

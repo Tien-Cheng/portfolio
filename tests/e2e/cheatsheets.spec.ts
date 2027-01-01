@@ -1,13 +1,21 @@
 import { globSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { cheatsheets, courses } from "../../src/data/cheatsheets";
+import { resourceGroups } from "../../src/data/resources";
 import { courseAnchor } from "../../src/lib/cheatsheets";
+import { listFiles } from "../../src/lib/resources";
 
-test("only listed cheatsheets are published and linked from Education", async ({
+const sourceDir = (file: string) =>
+  file.startsWith("cheatsheets/") ? "cheatsheet-pdfs" : "resource-pdfs";
+
+test("only listed cheatsheets and resource files are published and linked from Education", async ({
   page,
   request,
 }) => {
-  const files = cheatsheets.map(({ slug }) => `cheatsheets/${slug}.pdf`);
+  const files = [
+    ...cheatsheets.map(({ slug }) => `cheatsheets/${slug}.pdf`),
+    ...listFiles(resourceGroups).map(({ slug }) => `resources/${slug}.pdf`),
+  ];
   expect(globSync("**/*.pdf", { cwd: "dist" }).sort()).toEqual(
     ["Tien_Cheng_Oh_CV.pdf", ...files].sort(),
   );
@@ -26,11 +34,8 @@ test("only listed cheatsheets are published and linked from Education", async ({
     await expect(page.locator(`main a[href="/${file}"]`)).toBeVisible();
     const response = await request.get(`/${file}`);
     expect(response.headers()["content-type"]).toContain("application/pdf");
-    expect(
-      (await response.body()).equals(
-        readFileSync(file.replace("cheatsheets/", "cheatsheet-pdfs/")),
-      ),
-    ).toBe(true);
+    const name = file.split("/").pop() ?? file;
+    expect((await response.body()).equals(readFileSync(`${sourceDir(file)}/${name}`))).toBe(true);
   }
 });
 

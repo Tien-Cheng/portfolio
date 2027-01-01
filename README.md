@@ -43,7 +43,7 @@ To try the analytics beacon locally, copy `.env.example` to `.env` and fill in t
 
 `/resources` holds anything worth sharing. Cheatsheets come first, followed by a section for each group in `src/data/resources.ts`. The page and its navigation link exist only when something is listed.
 
-To share a guide, tool or link, add a group to the `checkGroups([])` list:
+To share a link, add a group to the `checkGroups([])` list:
 
 ```ts
 {
@@ -55,6 +55,19 @@ To share a guide, tool or link, add a group to the `checkGroups([])` list:
 ```
 
 `aside` is the short left-column text. `href` is a full `https://` URL or a path on this site. The build fails on an empty or repeated group.
+
+To share a PDF in a group, add `files` (with or without `links`) using the same per-file opt-in rules as cheatsheets:
+
+```ts
+{
+  label: "Guides",
+  files: [
+    { slug: "cs2100-mips-pipeline-guide", title: "5-Stage MIPS pipeline overview", blurb: "Optional one-line description." },
+  ],
+}
+```
+
+Copy the approved PDF to `resource-pdfs/<slug>.pdf`; it is served at `/resources/<slug>.pdf`, and the build fails if a listed file is missing or not a PDF. Stage it individually with `git add -f -- resource-pdfs/<slug>.pdf`. Slugs are public URLs, so keep them stable.
 
 ### Course cheatsheets
 
@@ -84,10 +97,10 @@ The list in `src/data/cheatsheets.ts` controls publication, one PDF at a time. I
    Credits stay in the PDF itself, not on the page. Get a co-author’s agreement before listing it, and leave out sheets with third-party scans or figures you cannot redistribute.
 
    `name` is free text, so quizzes and practical exams work too. List only the assessments that have a PDF; the build fails on an empty course or assessment.
-4. The input directory is ignored by Git, so stage each approved file individually, for example `git add -f -- cheatsheet-pdfs/cs1234-midterm.pdf`, alongside the list change.
+4. The input directory is ignored by Git, so stage each approved file individually, for example `git add -f -- cheatsheet-pdfs/cs1234-midterm.pdf` (or `resource-pdfs/<slug>.pdf` for a resource file), alongside the list change.
 5. Run `pnpm build && pnpm test:e2e`. This checks the PDF inventory in `dist/`, the links, accessibility, and the served files against the originals. With `pnpm preview`, follow the links and review each PDF. With nothing listed, expect a 404 at `/resources`.
 
-Each PDF is served at `/cheatsheets/<slug>.pdf`, and `/resources#cs1234` links to one course. The old page address, `/cheatsheets`, redirects to `/resources` whenever that page exists; `astro.config.ts` adds the rule at build time. The slug alone sets the PDF’s URL: retitling or regrouping a sheet, or replacing its file, keeps shared links working. Renaming a slug breaks them unless you add a redirect to `public/_redirects`.
+Each cheatsheet is served at `/cheatsheets/<slug>.pdf` (other resource PDFs at `/resources/<slug>.pdf`), and `/resources#cs1234` links to one course. The old page address, `/cheatsheets`, redirects to `/resources` whenever that page exists; `astro.config.ts` adds the rule at build time. The slug alone sets the PDF’s URL: retitling or regrouping a sheet, or replacing its file, keeps shared links working. Renaming a slug breaks them unless you add a redirect to `public/_redirects`.
 
 ## How the resume sync works
 
