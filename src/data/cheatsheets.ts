@@ -8,13 +8,7 @@ export const courses: readonly Course[] = [
     assessments: [
       {
         name: "Finals",
-        sheets: [
-          {
-            slug: "cs1231s-finals",
-            title: "Finals cheatsheet",
-            credit: "Tien Cheng Oh",
-          },
-        ],
+        sheets: [{ slug: "cs1231s-finals", title: "Finals cheatsheet" }],
       },
     ],
   },
@@ -25,21 +19,9 @@ export const courses: readonly Course[] = [
       {
         name: "Finals",
         sheets: [
-          {
-            slug: "cs2100-finals-main",
-            title: "Finals cheatsheet",
-            credit: "Tien Cheng & Zhao Wu",
-          },
-          {
-            slug: "cs2100-finals-appendix",
-            title: "Finals appendix: MIPS diagrams, references and exam strategy",
-            credit: "Tien Cheng & Zhao Wu",
-          },
-          {
-            slug: "cs2100-finals-templates",
-            title: "Blank MIPS and K-map templates",
-            credit: "Zhao Wu",
-          },
+          { slug: "cs2100-finals-main", title: "Finals cheatsheet (main)" },
+          { slug: "cs2100-finals-appendix", title: "Finals appendix" },
+          { slug: "cs2100-finals-templates", title: "Blank MIPS and K-map templates" },
         ],
       },
     ],
@@ -50,23 +32,11 @@ export const courses: readonly Course[] = [
     assessments: [
       {
         name: "Midterm",
-        sheets: [
-          {
-            slug: "cs2106-midterm",
-            title: "AY26/27 S1 midterm cheatsheet",
-            credit: "Zhao Wu and Tien Cheng",
-          },
-        ],
+        sheets: [{ slug: "cs2106-midterm", title: "Midterm cheatsheet" }],
       },
       {
         name: "Finals",
-        sheets: [
-          {
-            slug: "cs2106-finals",
-            title: "AY26/27 S1 finals cheatsheet",
-            credit: "Tien Cheng",
-          },
-        ],
+        sheets: [{ slug: "cs2106-finals", title: "Finals cheatsheet" }],
       },
     ],
   },
@@ -76,7 +46,7 @@ export const courses: readonly Course[] = [
     assessments: [
       {
         name: "Finals",
-        sheets: [{ slug: "is2218-finals", title: "Finals cheatsheet", credit: "Tien Cheng" }],
+        sheets: [{ slug: "is2218-finals", title: "Finals cheatsheet" }],
       },
     ],
   },
@@ -86,13 +56,7 @@ export const courses: readonly Course[] = [
     assessments: [
       {
         name: "Finals",
-        sheets: [
-          {
-            slug: "ma1521-finals",
-            title: "Finals cheatsheet",
-            credit: "Oh Tien Cheng",
-          },
-        ],
+        sheets: [{ slug: "ma1521-finals", title: "Finals cheatsheet" }],
       },
     ],
   },

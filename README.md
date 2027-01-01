@@ -81,7 +81,7 @@ The list in `src/data/cheatsheets.ts` controls publication, one PDF at a time. I
    }
    ```
 
-   Add `credit: "Name and Name"` to a sheet to show its authors. Get a co-author’s agreement before listing it, and leave out sheets with third-party scans or figures you cannot redistribute.
+   Credits stay in the PDF itself, not on the page. Get a co-author’s agreement before listing it, and leave out sheets with third-party scans or figures you cannot redistribute.
 
    `name` is free text, so quizzes and practical exams work too. List only the assessments that have a PDF; the build fails on an empty course or assessment.
 4. The input directory is ignored by Git, so stage each approved file individually, for example `git add -f -- cheatsheet-pdfs/cs1234-midterm.pdf`, alongside the list change.

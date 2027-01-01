@@ -2,8 +2,6 @@ export interface Cheatsheet {
   /** File name and public URL: cheatsheet-pdfs/<slug>.pdf is served at /cheatsheets/<slug>.pdf. */
   slug: string;
   title: string;
-  /** Who made it, as credited on the sheet. */
-  credit?: string;
 }
 
 export interface Assessment {

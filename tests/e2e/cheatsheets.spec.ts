@@ -50,14 +50,11 @@ for (const course of courses) {
       await expect(region.getByText(name, { exact: true }).first()).toBeVisible();
       const links = lists.nth(i).getByRole("link");
       await expect(links).toHaveCount(sheets.length);
-      for (const [j, { slug, title, credit }] of sheets.entries()) {
+      for (const [j, { slug, title }] of sheets.entries()) {
         await expect(links.nth(j)).toHaveAttribute("href", `/cheatsheets/${slug}.pdf`);
         await expect(links.nth(j)).toHaveAccessibleName(
           `${title} (PDF) for ${course.code} ${name}`,
         );
-        if (credit) {
-          await expect(lists.nth(i).getByRole("listitem").nth(j)).toContainText(`By ${credit}`);
-        }
       }
     }
   });
