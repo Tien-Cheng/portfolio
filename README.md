@@ -36,8 +36,58 @@ To try the analytics beacon locally, copy `.env.example` to `.env` and fill in t
 
 - `src/data/resume/resume.json`, `src/data/resume/meta.json` and `public/Tien_Cheng_Oh_CV.pdf` are the Resume snapshot, and the only files the sync owns. **Don't edit them by hand.** They are overwritten by every sync from the resume repo. To change a job, a date, or a bullet, change the Resume.
 - `src/data/resume/schema.json` sits beside them but is not synced. It is generated from `src/lib/resume-schema.ts` by `pnpm gen:schema` and committed; CI fails if the committed copy is stale.
-- `src/data/site.ts` holds everything the site owns: the introduction, per-role work summaries, projects, leadership, and the extra awards.
+- `src/data/site.ts` holds the introduction, per-role work summaries, projects, leadership, and the extra awards.
 - `src/pages/` has the pages themselves. `public/_redirects` keeps old URLs working.
+
+## Resources
+
+`/resources` holds anything worth sharing. Cheatsheets come first, followed by a section for each group in `src/data/resources.ts`. The page and its navigation link exist only when something is listed.
+
+To share a guide, tool or link, add a group to the `checkGroups([])` list:
+
+```ts
+{
+  label: "Guides",
+  links: [
+    { aside: "2026", title: "Setting up a homelab", href: "https://example.com/homelab", blurb: "Optional one-line description." },
+  ],
+}
+```
+
+`aside` is the short left-column text. `href` is a full `https://` URL or a path on this site. The build fails on an empty or repeated group.
+
+### Course cheatsheets
+
+The list in `src/data/cheatsheets.ts` controls publication, one PDF at a time. It groups PDFs by course, then by assessment. An empty list omits both the Cheatsheets section and the link in the Overview’s Education section. There is no sync or directory scan.
+
+1. Review the final PDF for public sharing, including its metadata, annotations and attachments. The build preserves every byte. Keep drafts and source files outside the repository.
+2. Create `cheatsheet-pdfs/` at the repository root if needed. Copy the approved PDF there as `<slug>.pdf`. Use a unique slug of lowercase letters and digits separated by optional hyphens, such as `cs1234-finals-graphs`. Keep cheatsheets out of `public/`, which Astro copies in full.
+3. Add the PDF to `courses`, in display order:
+
+   ```ts
+   {
+     code: "CS1234",
+     title: "Algorithms",
+     assessments: [
+       { name: "Midterm", sheets: [{ slug: "cs1234-midterm", title: "Midterm summary" }] },
+       {
+         name: "Finals",
+         sheets: [
+           { slug: "cs1234-finals-graphs", title: "Graphs" },
+           { slug: "cs1234-finals-dp", title: "Dynamic programming" },
+         ],
+       },
+     ],
+   }
+   ```
+
+   Add `credit: "Name and Name"` to a sheet to show its authors. Get a co-author’s agreement before listing it, and leave out sheets with third-party scans or figures you cannot redistribute.
+
+   `name` is free text, so quizzes and practical exams work too. List only the assessments that have a PDF; the build fails on an empty course or assessment.
+4. The input directory is ignored by Git, so stage each approved file individually, for example `git add -f -- cheatsheet-pdfs/cs1234-midterm.pdf`, alongside the list change.
+5. Run `pnpm build && pnpm test:e2e`. This checks the PDF inventory in `dist/`, the links, accessibility, and the served files against the originals. With `pnpm preview`, follow the links and review each PDF. With nothing listed, expect a 404 at `/resources`.
+
+Each PDF is served at `/cheatsheets/<slug>.pdf`, and `/resources#cs1234` links to one course. The old page address, `/cheatsheets`, redirects to `/resources` whenever that page exists; `astro.config.ts` adds the rule at build time. The slug alone sets the PDF’s URL: retitling or regrouping a sheet, or replacing its file, keeps shared links working. Renaming a slug breaks them unless you add a redirect to `public/_redirects`.
 
 ## How the resume sync works
 

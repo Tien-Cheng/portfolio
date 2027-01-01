@@ -1,4 +1,5 @@
 ---
+import { hasResources } from "../data/resources";
 import { site } from "../data/site";
 import { publicPath } from "../lib/paths";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -6,16 +7,22 @@ import ThemeToggle from "./ThemeToggle.astro";
 const path = publicPath(Astro.url.pathname);
 const items = [
   { href: "/", label: "Index" },
+  ...(hasResources ? [{ href: "/resources", label: "Resources" }] : []),
   { href: "/cv", label: "CV" },
 ];
 ---
 
-<nav aria-label="Main" class="flex items-baseline justify-between gap-4 text-base">
-  {/* The overview's own heading is the name, so the nav hides it there but keeps its space. */}
-  <a href="/" class:list={["font-semibold no-underline", path === "/" && "invisible"]}
-    >{site.name}</a
+<nav aria-label="Main" class="flex flex-wrap items-baseline gap-x-3 text-base">
+  {/* The overview's own heading is the name, so the nav leaves it out there. */}
+  {path !== "/" && (
+  <a href="/" class="font-semibold no-underline">
+    {site.name}
+  </a>
+)}
+  {/* Three links only fit beside the name on a phone with tighter gaps; below that they wrap. */}
+  <div
+    class:list={["ml-auto flex items-baseline text-muted", hasResources ? "gap-3 sm:gap-5" : "gap-5"]}
   >
-  <div class="flex items-baseline gap-5 text-muted">
     {items.map((item) => {
   const current = path === item.href;
   return (

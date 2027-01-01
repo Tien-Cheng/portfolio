@@ -1,0 +1,11 @@
+---
+// Text whose last word stays on the same line as the marker in the slot, e.g. "(PDF)" or an arrow.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const split = text.lastIndexOf(" ") + 1;
+---
+
+{text.slice(0, split)}<span class="whitespace-nowrap">{text.slice(split)}{" "}<slot /></span>

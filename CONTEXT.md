@@ -48,6 +48,18 @@ _Avoid_: Role description, blurb
 A site-owned record of a club, committee, or teaching role. It appears on the CV page and not in the Resume.
 _Avoid_: CCA, extracurricular
 
+**Resource**:
+Something Tien Cheng shares for others to use, listed on the Resources page. Cheatsheets are one kind; guides and links are others.
+_Avoid_: Download, material
+
+**Cheatsheet**:
+One PDF of study notes, individually approved for publication and shared at its own URL. It belongs to one Assessment of one course.
+_Avoid_: Notes, cheat sheet
+
+**Assessment**:
+The midterm, finals, quiz or other test a Cheatsheet was made for. One can have several Cheatsheets.
+_Avoid_: Exam (when you mean any kind of test)
+
 **Award**:
 A competition result, scholarship, or other recognition. The CV page lists the Resume's awards together with site-owned extras.
 _Avoid_: Achievement, honour
