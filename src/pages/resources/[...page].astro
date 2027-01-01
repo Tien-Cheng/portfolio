@@ -1,12 +1,13 @@
 ---
-import CourseSheets from "../../components/CourseSheets.astro";
-import Row from "../../components/Row.astro";
+import CourseSection from "../../components/CourseSection.astro";
+import ResourceRow from "../../components/ResourceRow.astro";
 import Section from "../../components/Section.astro";
-import TiedText from "../../components/TiedText.astro";
-import { courses } from "../../data/cheatsheets";
-import { hasResources, resourceGroups } from "../../data/resources";
+import { courses, generalResources, hasResources } from "../../data/resources";
 import Base from "../../layouts/Base.astro";
-import { courseAnchor } from "../../lib/cheatsheets";
+import { courseAnchor } from "../../lib/resources";
+
+// The Courses section keeps id="cheatsheets" so the Overview's Education link and old shared
+// anchors (/resources#cheatsheets) keep working.
 
 export function getStaticPaths() {
   return hasResources ? [{ params: { page: undefined } }] : [];
@@ -17,7 +18,7 @@ export function getStaticPaths() {
   <h1 class="text-title font-semibold tracking-[-0.01em]">Resources</h1>
 
   {courses.length > 0 && (
-  <Section label="Cheatsheets" id="cheatsheets">
+  <Section label="Courses" id="cheatsheets">
     {/* A short list is scannable without a jump menu. */}
     {courses.length > 3 && (
       <nav aria-label="Courses" class="pb-8">
@@ -32,38 +33,17 @@ export function getStaticPaths() {
     )}
     <div class="flex flex-col gap-12">
       {courses.map((course) => (
-        <CourseSheets {course} />
+        <CourseSection {course} />
       ))}
     </div>
   </Section>
 )}
 
-  {resourceGroups.map(({ label, links = [], files = [] }) => (
-  <Section {label}>
-    {files.map(({ slug, title, blurb }) => (
-      <Row aside="PDF">
-        <p>
-          <a href={`/resources/${slug}.pdf`} type="application/pdf" class="font-semibold">
-            <TiedText text={title}>
-              <span class="text-base text-muted">(PDF)</span>
-            </TiedText>
-          </a>
-        </p>
-        {blurb && <p class="text-base text-pretty text-muted">{blurb}</p>}
-      </Row>
-    ))}
-    {links.map(({ aside, title, href, blurb }) => (
-      <Row {aside}>
-        <p>
-          <a {href} class="font-semibold">
-            <TiedText text={title}>
-              <span aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span>
-            </TiedText>
-          </a>
-        </p>
-        {blurb && <p class="text-base text-pretty text-muted">{blurb}</p>}
-      </Row>
+  {generalResources.length > 0 && (
+  <Section label="General" id="general">
+    {generalResources.map((row) => (
+      <ResourceRow {row} />
     ))}
   </Section>
-))}
+)}
 </Base>

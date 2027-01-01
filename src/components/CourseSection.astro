@@ -1,6 +1,7 @@
 ---
-// One course's cheatsheets: a ruled row per assessment, with a link per PDF.
-import { type Course, courseAnchor } from "../lib/cheatsheets";
+// One course's material on the Resources page: assessments with cheatsheets, then other resources.
+import { type Course, courseAnchor } from "../lib/resources";
+import ResourceRow from "./ResourceRow.astro";
 import Row from "./Row.astro";
 import TiedText from "./TiedText.astro";
 
@@ -10,6 +11,7 @@ interface Props {
 
 const { course } = Astro.props;
 const id = courseAnchor(course);
+const resources = course.resources ?? [];
 ---
 
 <section aria-labelledby={id} class="flex flex-col">
@@ -22,17 +24,16 @@ const id = courseAnchor(course);
       {sheets.map(({ slug, title }) => (
         <li class="text-pretty">
           {/* The hidden suffix tells apart same-named sheets in a screen reader's list of links. */}
-          <a href={`/cheatsheets/${slug}.pdf`} type="application/pdf">
+          <a href={`/cheatsheets/${slug}.pdf`} type="application/pdf" class="font-semibold">
             <TiedText text={title}>
               <span class="text-base text-muted">(PDF)</span>
             </TiedText>
-            <span class="sr-only">
-              for {course.code} {name}
-            </span>
+            <span class="sr-only">{` for ${course.code} ${name}`}</span>
           </a>
         </li>
       ))}
     </ul>
   </Row>
 ))}
+  {resources.map((row) => <ResourceRow {row} context={`${course.code} ${row.label}`} />)}
 </section>

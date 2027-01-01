@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { cheatsheets } from "../../data/cheatsheets";
+import { cheatsheets } from "../../data/resources";
 import { readPdf } from "../../lib/pdf";
 
 export function getStaticPaths() {
