@@ -1,7 +1,7 @@
 ---
 import Row from "../components/Row.astro";
 import Section from "../components/Section.astro";
-import { cheatsheets } from "../data/cheatsheets";
+import { courses } from "../data/resources";
 import { educationStartYears, intro, projects, site } from "../data/site";
 import Base from "../layouts/Base.astro";
 import { formatSpan, isOngoing } from "../lib/dates";
@@ -82,11 +82,11 @@ const contacts = [
     {e.highlights && <p class="text-base text-pretty text-muted">{educationNote(e)}</p>}
   </Row>
 ))}
-    {cheatsheets.length > 0 && (
+    {courses.length > 0 && (
   <Row aside="Study">
     <p>
       <a class="font-semibold" href="/resources#cheatsheets">
-        Course cheatsheets<span aria-hidden="true">{" →"}</span>
+        Course resources<span aria-hidden="true">{" →"}</span>
       </a>
     </p>
   </Row>

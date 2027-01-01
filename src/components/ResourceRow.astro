@@ -1,0 +1,46 @@
+---
+// One labelled row of non-cheatsheet resources: PDF files and links, with optional blurbs.
+import type { ResourceRow as ResourceRowData } from "../lib/resources";
+import Row from "./Row.astro";
+import TiedText from "./TiedText.astro";
+
+interface Props {
+  row: ResourceRowData;
+  /** Screen-reader context appended to each link, e.g. "CS2100 Guide". Omit for General. */
+  context?: string;
+}
+
+const { row, context } = Astro.props;
+const { label, files = [], links = [] } = row;
+---
+
+<Row aside={label}>
+  <ul class="flex flex-col gap-1.5">
+    {files.map(({ slug, title, blurb }) => (
+  <li class="flex flex-col gap-0.5 text-pretty">
+    <p>
+      <a href={`/resources/${slug}.pdf`} type="application/pdf" class="font-semibold">
+        <TiedText text={title}>
+          <span class="text-base text-muted">(PDF)</span>
+        </TiedText>
+        {context && <span class="sr-only">{` for ${context}`}</span>}
+      </a>
+    </p>
+    {blurb && <p class="text-base text-pretty text-muted">{blurb}</p>}
+  </li>
+))}
+    {links.map(({ title, href, blurb }) => (
+  <li class="flex flex-col gap-0.5 text-pretty">
+    <p>
+      <a {href} class="font-semibold">
+        <TiedText text={title}>
+          <span aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span>
+        </TiedText>
+        {context && <span class="sr-only">{` for ${context}`}</span>}
+      </a>
+    </p>
+    {blurb && <p class="text-base text-pretty text-muted">{blurb}</p>}
+  </li>
+))}
+  </ul>
+</Row>

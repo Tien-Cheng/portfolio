@@ -49,11 +49,15 @@ A site-owned record of a club, committee, or teaching role. It appears on the CV
 _Avoid_: CCA, extracurricular
 
 **Resource**:
-Something Tien Cheng shares for others to use, listed on the Resources page. Cheatsheets are one kind; guides and links are others.
+Something Tien Cheng shares for others to use, listed on the Resources page. Cheatsheets are one kind; guides, templates and links are others.
 _Avoid_: Download, material
 
+**Course**:
+The class a Cheatsheet or other course Resource belongs to, shown as its own group on the Resources page. Material not tied to a Course lives in General.
+_Avoid_: Module, subject
+
 **Cheatsheet**:
-One PDF of study notes, individually approved for publication and shared at its own URL. It belongs to one Assessment of one course.
+One PDF of study notes, individually approved for publication and shared at its own URL. It belongs to one Assessment of one Course.
 _Avoid_: Notes, cheat sheet
 
 **Assessment**:
